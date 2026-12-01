@@ -84,6 +84,7 @@ public struct FeedDetailView: View {
         .navigationTitle(viewModel.feed.map { $0.username.isEmpty ? "匿名酷友" : $0.username } ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .c001PageBackground()
+        .background(SwipeBackEnabler().frame(width: 0, height: 0))
         .toolbar {
             if let feed = viewModel.feed {
                 if showCollapsedNavToolbar {
@@ -350,9 +351,8 @@ public struct FeedDetailView: View {
 
                     metadataSummary(feed)
                 }
-                .padding(16)
-                .c001CardStyle(cornerRadius: 22)
-                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 16)
                 .frame(maxWidth: 760, alignment: .leading)
                 .frame(maxWidth: .infinity)
                 .id("feed-detail-top")
